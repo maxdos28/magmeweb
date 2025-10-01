@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:mysql://211.152.55.82:3306/magmecn?useUnicode=true&characterEncoding=UTF8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=UTC
+    username: magmecn
+    password: magmecn9999
+    
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    cn.magme: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+  file:
+    name: /var/log/magmecn-web/application.log
+
+magme:
+  static:
+    local:
+      url: /mnt/static
+  file:
+    upload:
+      path: /mnt/static/uploads
+    pdf:
+      path: /mnt/static/pdfprofile
+      tmp-path: /mnt/static/pdfprofile/tmp

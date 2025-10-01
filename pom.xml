@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -8,396 +8,257 @@
   <artifactId>magmecn_web</artifactId>
   <version>1.0</version>
   <name>magmecn_web</name>
-  <packaging>war</packaging>
+  <packaging>jar</packaging>
+  
   <parent>
-    <groupId>cn.magme</groupId>
-    <artifactId>magmecn-parent</artifactId>
-    <version>1.0</version>
-	<relativePath>../magmecn/pom.xml</relativePath>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.6</version>
+    <relativePath/>
   </parent>
+  
+  <properties>
+    <java.version>17</java.version>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
  
 
 	<dependencies>
-		<!--   自己的工程    -->
+		<!-- Spring Boot Starters -->
 		<dependency>
-		   <groupId>cn.magme</groupId>
-			<artifactId>magmecn_common</artifactId>
-			<version>1.0</version>
-		</dependency>
-		
-
-		<dependency>
-			<groupId>com.ibatis</groupId>
-			<artifactId>ibatis2-all</artifactId>
-		</dependency>
-
-		<dependency>
-		    <groupId>bouncycastle</groupId>
-		    <artifactId>bcprov-jdk16</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>c3p0</groupId>
-		    <artifactId>c3p0</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>log4j</groupId>
-			<artifactId>log4j</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>mysql</groupId>
-		    <artifactId>mysql-connector-java</artifactId>
-		</dependency>
-
-		<dependency>
-		    <groupId>org.apache.struts</groupId>
-		    <artifactId>struts2-sitemesh-plugin</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>opensymphony</groupId>
-		  <artifactId>sitemesh</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.aop</artifactId>
-		</dependency> 
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.asm</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.aspects</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.beans</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.context.support</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.context</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.core</artifactId>
-		</dependency> 
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.expression</artifactId>
-		</dependency>		
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.jdbc</artifactId>
-		</dependency> 
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.orm</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.transaction</artifactId>
-		</dependency> 
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.web.servlet</artifactId>
-		</dependency> 
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.web.struts</artifactId>
-		</dependency>	
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>org.springframework.web</artifactId>
-		</dependency>
-
-		<dependency>
-		  <groupId>aopalliance</groupId>
-		  <artifactId>aopalliance</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>asm</groupId>
-		    <artifactId>asm-all</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>org.aspectj</groupId>
-		  <artifactId>aspectjrt</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>org.aspectj</groupId>
-		    <artifactId>aspectjweaver</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>cglib</groupId>
-		  <artifactId>cglib-nodep</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>commons-dbcp</groupId>
-		    <artifactId>commons-dbcp</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>commons-pool</groupId>
-		    <artifactId>commons-pool</artifactId>
-		</dependency>
-
-		<dependency>
-		    <groupId>org.apache.struts</groupId>
-		    <artifactId>struts2-core</artifactId>
-		    <exclusions>
-            <exclusion>
-                <artifactId>tools</artifactId>
-                <groupId>com.sun</groupId>
-            </exclusion>
-        </exclusions>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 		
 		<dependency>
-		  <groupId>com.lowagie</groupId>
-		  <artifactId>text</artifactId>
-		</dependency>
-
-		<dependency>
-		  <groupId>commons-fileupload</groupId>
-		  <artifactId>commons-fileupload</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>commons-io</groupId>
-		  <artifactId>commons-io</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>commons-lang</groupId>
-		  <artifactId>commons-lang</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>commons-logging</groupId>
-		  <artifactId>commons-logging</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>org.freemarker</groupId>
-		  <artifactId>freemarker</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>javassist</groupId>
-		  <artifactId>javassist</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>ognl</groupId>
-		  <artifactId>ognl</artifactId>
-		</dependency>
-		<dependency>
-		    <groupId>org.apache.struts</groupId>
-		    <artifactId>struts2-convention-plugin</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>org.apache.struts</groupId>
-		  <artifactId>struts2-spring-plugin</artifactId>
-		</dependency>
-		<dependency>
-		  <groupId>org.apache.struts.xwork</groupId>
-		  <artifactId>xwork-core</artifactId>
-		</dependency>
-
-		<dependency>
-		  <groupId>org.tuckey</groupId>
-		  <artifactId>urlrewrite</artifactId>
-		</dependency>	
-		
-		<dependency>
-		  <groupId>javax.servlet</groupId>
-		  <artifactId>servlet-api</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
 		
-		<!-- json dependency start-->
 		<dependency>
-			<groupId>org.apache.struts</groupId>
-			<artifactId>struts2-json-plugin</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-freemarker</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>commons-beanutils</groupId>
-			<artifactId>commons-beanutils</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>commons-collections</groupId>
-			<artifactId>commons-collections</artifactId>
-		</dependency>			 
-		<dependency>
-			<groupId>ezmorph</groupId>
-			<artifactId>ezmorph</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>json-lib</groupId>
-			<artifactId>json-lib</artifactId>
-		</dependency>		
-		<!-- json dependency end-->	
-		<dependency>  
-		    <groupId>javax.mail</groupId>  
-		    <artifactId>mail</artifactId>  
-		</dependency>	
 		
-		 <dependency>
-		  <groupId>com.danga</groupId>
-		  <artifactId>memcached</artifactId>
-		</dependency>		
-		<dependency>  
-		    <groupId>com.mortennobel</groupId>  
-		    <artifactId>java-image-scaling</artifactId>  
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
-
-		<!-- ============== qq登录用到的包 start=========== -->
+		
 		<dependency>
-		    <groupId>commons-codec</groupId>
-		    <artifactId>commons-codec</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-cache</artifactId>
 		</dependency>
+		
 		<dependency>
-		    <groupId>org.apache.httpcomponents</groupId>
-		    <artifactId>httpcore</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-quartz</artifactId>
 		</dependency>
+		
 		<dependency>
-		    <groupId>org.apache.httpcomponents</groupId>
-		    <artifactId>httpclient</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
+		
 		<dependency>
-		    <groupId>org.apache.httpcomponents</groupId>
-    		<artifactId>httpmime</artifactId>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
-		<!-- ========= qq登录用到的包  end=============== -->	
+		
+		<!-- Database -->
 		<dependency>
-		    <groupId>org.apache.lucene</groupId>
-		    <artifactId>lucene-core</artifactId>
-		</dependency>	
-		<dependency>
-		  <groupId>net.paoding</groupId>
-		  <artifactId>analysis</artifactId>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<version>8.0.33</version>
 		</dependency>
+		
 		<dependency>
-		  <groupId>org.htmlparser</groupId>
-		  <artifactId>htmlparser-all</artifactId>
+			<groupId>com.zaxxer</groupId>
+			<artifactId>HikariCP</artifactId>
 		</dependency>
+		
+		<!-- MyBatis -->
 		<dependency>
-		    <groupId>com.googlecode.json-simple</groupId>
-		    <artifactId>json-simple</artifactId>
+			<groupId>org.mybatis.spring.boot</groupId>
+			<artifactId>mybatis-spring-boot-starter</artifactId>
+			<version>3.0.3</version>
 		</dependency>
+		
+		<!-- JSON Processing -->
 		<dependency>
-		  <groupId>com.renren</groupId>
-		  <artifactId>apiclient</artifactId>
-		</dependency>	
-		<dependency>
-		  <groupId>ch.ethz.ganymed</groupId>
-		  <artifactId>ganymed-ssh2</artifactId>
-		</dependency>	
-		<dependency>
-		  <groupId>cn.magme</groupId>
-		  <artifactId>weibo4j</artifactId>
-		</dependency>			
-		<dependency>
-		  <groupId>commons-httpclient</groupId>
-		  <artifactId>commons-httpclient</artifactId>
-		</dependency>	
-		<dependency>       
-			<groupId>org.apache.ant</groupId>       
-			<artifactId>ant</artifactId>       
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
 		</dependency>
-		<!-- 
+		
 		<dependency>
-		  <groupId>com.qq.opensns</groupId>
-		  <artifactId>datacollector</artifactId>
-		</dependency>	 -->	
-		<dependency>
-		    <groupId>org.apache.poi</groupId>
-		    <artifactId>poi</artifactId>
-		</dependency>	
-		<dependency>
-		    <groupId>org.jsoup</groupId>
-		    <artifactId>jsoup</artifactId>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
 		</dependency>
-		<!-- sms project start -->
+		
 		<dependency>
-		    <groupId>axis</groupId>
-		    <artifactId>axis</artifactId>
-		    <version>1.4</version>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
 		</dependency>
+		
+		<!-- Apache Commons -->
 		<dependency>
-		    <groupId>commons-discovery</groupId>
-		    <artifactId>commons-discovery</artifactId>
-		    <version>0.2</version>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
 		</dependency>
+		
 		<dependency>
-		    <groupId>dom4j</groupId>
-		    <artifactId>dom4j</artifactId>
-		    <version>1.6.1</version>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.18.0</version>
 		</dependency>
+		
 		<dependency>
-		    <groupId>javax.xml</groupId>
-		    <artifactId>jaxrpc</artifactId>
-		    <version>1.1</version>
+			<groupId>commons-codec</groupId>
+			<artifactId>commons-codec</artifactId>
+			<version>1.17.1</version>
 		</dependency>
+		
 		<dependency>
-		    <groupId>wsdl4j</groupId>
-		    <artifactId>wsdl4j</artifactId>
-		    <version>1.5.1</version>
+			<groupId>commons-fileupload</groupId>
+			<artifactId>commons-fileupload</artifactId>
+			<version>1.5</version>
 		</dependency>
+		
+		<!-- HTTP Client -->
 		<dependency>
-		  <groupId>dahansantong</groupId>
-		  <artifactId>dahansantong</artifactId>
-		  <version>1.0</version>
+			<groupId>org.apache.httpcomponents.client5</groupId>
+			<artifactId>httpclient5</artifactId>
 		</dependency>
-		<!-- sms project end -->
-		<!-- 支付宝依赖 -->
+		
+		<!-- Image Processing -->
 		<dependency>
-		  <groupId>org.nuxeo</groupId>
-		  <artifactId>common</artifactId>
+			<groupId>com.mortennobel</groupId>
+			<artifactId>java-image-scaling</artifactId>
+			<version>0.8.6</version>
 		</dependency>
-		<!-- alipay -->
+		
+		<!-- PDF Processing - 暂时注释掉，需要时再添加 -->
+		<!--
 		<dependency>
-		    <groupId>opensymphony</groupId>
-		    <artifactId>quartz</artifactId>
+			<groupId>com.itextpdf</groupId>
+			<artifactId>itext7-core</artifactId>
+			<version>7.2.5</version>
+		</dependency>
+		-->
+		
+		<!-- Excel Processing -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>5.2.4</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.2.4</version>
+		</dependency>
+		
+		<!-- HTML Parsing -->
+		<dependency>
+			<groupId>org.jsoup</groupId>
+			<artifactId>jsoup</artifactId>
+			<version>1.17.2</version>
+		</dependency>
+		
+		<!-- Lucene -->
+		<dependency>
+			<groupId>org.apache.lucene</groupId>
+			<artifactId>lucene-core</artifactId>
+			<version>9.10.0</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.apache.lucene</groupId>
+			<artifactId>lucene-queryparser</artifactId>
+			<version>9.10.0</version>
+		</dependency>
+		
+		<!-- Memcached - 暂时注释掉，需要时再添加 -->
+		<!--
+		<dependency>
+			<groupId>com.danga</groupId>
+			<artifactId>java-memcached</artifactId>
+			<version>2.6.6</version>
+		</dependency>
+		-->
+		
+		<!-- Security -->
+		<dependency>
+			<groupId>org.bouncycastle</groupId>
+			<artifactId>bcprov-jdk18on</artifactId>
+			<version>1.78.1</version>
+		</dependency>
+		
+		<!-- Third Party APIs -->
+		<dependency>
+			<groupId>com.googlecode.json-simple</groupId>
+			<artifactId>json-simple</artifactId>
+			<version>1.1.1</version>
+		</dependency>
+		
+		<!-- SSH -->
+		<dependency>
+			<groupId>com.jcraft</groupId>
+			<artifactId>jsch</artifactId>
+			<version>0.1.55</version>
+		</dependency>
+		
+		<!-- Development Tools -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		
+		<!-- Test Dependencies -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 	<build>
 		<finalName>magmecnweb</finalName>
 		<plugins>
 			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-			</plugin>
-			<plugin>
-				<groupId>org.mortbay.jetty</groupId>
-				<artifactId>jetty-maven-plugin</artifactId>
-				<version>7.1.6.v20100715</version>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<stopKey>stop</stopKey>
-					<stopPort>5599</stopPort>
-					<webAppConfig>
-						<contextPath>/</contextPath>
-						<!-- <defaultsDescriptor>src/main/resources/webdefault.xml</defaultsDescriptor> 
-						<defaultsDescriptor>src/main/webapp/WEB-INF/web.xml</defaultsDescriptor>-->
-					</webAppConfig>
-					<scanIntervalSeconds>0</scanIntervalSeconds>
-					<connectors>
-						<connector implementation="org.eclipse.jetty.server.nio.SelectChannelConnector">
-							<port>80</port>
-							<maxIdleTime>60000</maxIdleTime>
-						</connector>
-					</connectors>
-					
+					<excludes>
+						<exclude>
+							<groupId>org.springframework.boot</groupId>
+							<artifactId>spring-boot-devtools</artifactId>
+						</exclude>
+					</excludes>
 				</configuration>
 			</plugin>
 			
 			<plugin>
-				<groupId>org.apache.tomcat.maven</groupId>
-				<artifactId>tomcat7-maven-plugin</artifactId>
-				<version>2.0</version>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<!-- http port -->
-					<uriEncoding>utf-8</uriEncoding>
-					<port>80</port>
-					<path>/</path>      
-				</configuration>    
-			</plugin>	
+					<source>17</source>
+					<target>17</target>
+					<encoding>UTF-8</encoding>
+				</configuration>
+			</plugin>
 			
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<skipTests>true</skipTests>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 

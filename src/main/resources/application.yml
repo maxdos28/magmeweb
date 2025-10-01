@@ -1,0 +1,158 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: magmecn-web
+  
+  profiles:
+    active: dev
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.1.100:3306/magmecn?useUnicode=true&characterEncoding=UTF8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=UTC
+    username: magmecn
+    password: magmecn9999
+    hikari:
+      maximum-pool-size: 500
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 25000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+      
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        
+  # MyBatis配置
+  mybatis:
+    mapper-locations: classpath:mapper/*.xml
+    type-aliases-package: cn.magme.web.entity
+    configuration:
+      map-underscore-to-camel-case: true
+      default-fetch-size: 100
+      default-statement-timeout: 30
+      
+  # 缓存配置
+  cache:
+    type: simple
+    cache-names:
+      - userCache
+      - publicationCache
+      - issueCache
+      
+  # 邮件配置
+  mail:
+    host: mail.magme.cn
+    port: 25
+    username: service@magme.cn
+    password: 123
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            
+  # FreeMarker配置
+  freemarker:
+    template-loader-path: classpath:/templates/
+    suffix: .ftl
+    cache: false
+    charset: UTF-8
+    check-template-location: true
+    content-type: text/html
+    
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+      file-size-threshold: 2KB
+
+# 日志配置
+logging:
+  level:
+    cn.magme: DEBUG
+    org.springframework: INFO
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/magmecn-web.log
+
+# 自定义配置
+magme:
+  domain: http://www.magme.com
+  app:
+    server:
+      url: http://www.magme.com
+  static:
+    server:
+      url: http://static.magme.com
+    local:
+      url: /mnt/static
+  cache:
+    timeout: 1800
+  file:
+    upload:
+      path: /mnt/static/uploads
+    pdf:
+      path: /mnt/static/pdfprofile
+      tmp-path: /mnt/static/pdfprofile/tmp
+    image:
+      path: /mnt/static/images
+    sample:
+      path: /mnt/static/samplefiles
+      tmp-path: /mnt/static/samplefiles/tmp
+  job:
+    user: root
+    password: jAw483Yp
+    ip: 192.168.1.100
+  mail:
+    from:
+      publisher: service@magme.cn
+      reader: magmesp@magme.cn
+    subject: welcome to magme
+    to: wanxi27@gmail.com
+  issue:
+    width: 184
+    back-width: 64
+    width1: 100
+    height1: 132
+    width2: 110
+    height2: 145
+    width3: 248
+    height3: 330
+  cmd:
+    swf: "E:/SWFTools/pdf2swf.exe -p pages pdfFile -o destionations -f -T 9"
+    pdf-to-jpg: "gswin32c -dPDFFitPage -dUseCropBox -o outputFile -sDEVICE=jpeg -gwxh -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -dFirstPage=F -dLastPage=L inputFile"
+    flv-transfer: "ffmpeg -i inputFile -y -s 600*400 -ar 11050 -r 8 -qscale 6 outputFile"
+    jpg-transfer: "ffmpeg -i inputFile -y -f image2 -ss 5 -vframes 1 outputFile"
+    video-to-mp4: "ffmpeg -i inputFile -r 24.00 -b 500.00k -qscale 1 -ar 22050 -ab 64.00k -ac 2 -vol 256 -y outputFile"
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
